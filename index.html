@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privé Wheels fractional luxury car ownership. Own the drive, not the burden.">
+  <title>Privé Wheels | Own the drive, not the burden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Privé Wheels home"><img src="assets/prive-white-logo.png" alt="Privé Wheels"></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#how-it-works">How it works</a><a href="#membership">Membership</a><a href="#fleet">Fleet</a><a class="nav-cta" href="#enquiry">Enquire now <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-pad section-flip">
+      <div class="hero-copy reveal">
+        <p class="eyebrow" data-scramble>Fractional ownership, redefined</p>
+        <h1>Own the drive,<br><em>not the burden.</em></h1>
+        <p class="hero-text">Chauffeured access to the world's most coveted automobiles — without maintenance, depreciation or long-term commitment.</p>
+        <div class="hero-actions"><a class="button button-gold" href="#enquiry">Join the Elite Club <span>↗</span></a><a class="text-link" href="#membership">View membership plans <span>↓</span></a></div>
+        <div class="hero-note"><span class="line"></span><span data-scramble>Luxury. Exclusivity. On your terms.</span></div>
+      </div>
+      <div class="studio-configurator reveal">
+        <!-- Marque Switcher Tabs -->
+        <div class="studio-tabs" role="tablist" aria-label="Select marque">
+          <button class="studio-tab active" role="tab" aria-selected="true" data-index="0">Rolls-Royce</button>
+          <button class="studio-tab" role="tab" aria-selected="false" data-index="1">Range Rover</button>
+          <button class="studio-tab" role="tab" aria-selected="false" data-index="2">Jaguar</button>
+          <button class="studio-tab" role="tab" aria-selected="false" data-index="3">BMW</button>
+          <button class="studio-tab" role="tab" aria-selected="false" data-index="4">Mercedes-Benz</button>
+          <button class="studio-tab" role="tab" aria-selected="false" data-index="5">Audi</button>
+        </div>
+
+        <!-- Studio Stage -->
+        <div class="studio-stage">
+          <div class="studio-spotlight"></div>
+          <button class="studio-arrow studio-prev" type="button" aria-label="Previous marque">←</button>
+          <button class="studio-arrow studio-next" type="button" aria-label="Next marque">→</button>
+
+          <!-- Peeking adjacent cars -->
+          <div class="studio-peek studio-peek-prev" aria-hidden="true">
+            <img src="assets/audi.png" alt="" loading="lazy">
+          </div>
+          <div class="studio-peek studio-peek-next" aria-hidden="true">
+            <img src="assets/range-rover.png" alt="" loading="lazy">
+          </div>
+
+          <!-- Active car display -->
+          <div class="studio-car-wrap">
+            <div class="studio-car active" data-car="0"><img src="assets/rolls-royce.png" alt="Rolls-Royce" loading="eager"></div>
+            <div class="studio-car" data-car="1"><img src="assets/range-rover.png" alt="Range Rover" loading="lazy"></div>
+            <div class="studio-car" data-car="2"><img src="assets/jaguar.png" alt="Jaguar" loading="lazy"></div>
+            <div class="studio-car" data-car="3"><img src="assets/bmw.png" alt="BMW" loading="lazy"></div>
+            <div class="studio-car" data-car="4"><img src="assets/mercedes.png" alt="Mercedes-Benz" loading="lazy"></div>
+            <div class="studio-car" data-car="5"><img src="assets/audi.png" alt="Audi" loading="lazy"></div>
+          </div>
+
+          <!-- Ground shadow -->
+          <div class="studio-ground-shadow"></div>
+        </div>
+
+        <!-- Dynamic Caption -->
+        <p class="studio-caption" aria-live="polite">The definitive marque. For those who arrive first.</p>
+
+        <!-- Stat Row -->
+        <div class="studio-stats">
+          <div class="studio-stat"><strong>9.33<span>%</span></strong><span>Entry Share</span></div>
+          <div class="studio-stat"><strong>225</strong><span>Days over 5 years</span></div>
+          <div class="studio-stat"><strong>12</strong><span>Max members per share</span></div>
+        </div>
+
+        <!-- CTA -->
+        <a class="button button-gold studio-cta" href="#membership">View Membership Plans <span>↗</span></a>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Available marques"><div class="marquee-track"><span>Mercedes-Benz</span><i>✦</i><span>BMW</span><i>✦</i><span>Rolls-Royce</span><i>✦</i><span>Jaguar</span><i>✦</i><span>Audi</span><i>✦</i><span>Range Rover</span><i>✦</i><span>Volvo</span><i>✦</i><span>Kia</span><i>✦</i><span>Jeep</span><i>✦</i><span>Mercedes-Benz</span><i>✦</i><span>BMW</span><i>✦</i><span>Rolls-Royce</span><i>✦</i><span>Jaguar</span><i>✦</i><span>Audi</span><i>✦</i><span>Range Rover</span><i>✦</i></div></div>
+
+    <section class="intro section-pad reveal"><div class="flip-heading" aria-label="Animated text: exclusive, effortless, chauffeured, yours">
+  <span class="flip-word" aria-hidden="true"></span>
+</div><div class="section-kicker">01 / The Privé principle</div><div class="intro-grid"><h2>A rarer way<br>to <em>arrive.</em></h2><div><p class="large-copy">Similar to vacation time-sharing, our members purchase a limited-period membership at just <b>7–10% of a car's total cost</b> — then gain access to an exceptional vehicle for specific usage periods.</p><p class="muted-copy">The result is a smarter, more considered relationship with luxury. You own a share of the experience, while we take care of everything else.</p></div></div></section>
+
+    <!-- Cinematic Showcase Chapters — 2 cars per chapter, full-viewport sections -->
+    <section class="showcase-chapter chapter-reveal" data-chapter="1">
+      <span class="chapter-wordmark" aria-hidden="true">Rolls-Royce</span>
+      <div class="chapter-duo">
+        <div class="chapter-car" data-parallax>
+          <div class="chapter-car-glow"></div>
+          <div class="chapter-car-img" style="animation-delay:0s"><img src="assets/rolls-royce.png" alt="Rolls-Royce" loading="lazy"></div>
+          <div class="chapter-caption"><h3>Rolls-Royce</h3><p>The signature marque</p></div>
+        </div>
+        <div class="chapter-car" data-parallax>
+          <div class="chapter-car-glow"></div>
+          <div class="chapter-car-img" style="animation-delay:-2.2s"><img src="assets/range-rover.png" alt="Range Rover" loading="lazy"></div>
+          <div class="chapter-caption"><h3>Range Rover</h3><p>Commanding presence</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-chapter chapter-reveal" data-chapter="2">
+      <span class="chapter-wordmark" aria-hidden="true">Jaguar</span>
+      <div class="chapter-duo">
+        <div class="chapter-car" data-parallax>
+          <div class="chapter-car-glow"></div>
+          <div class="chapter-car-img" style="animation-delay:-1s"><img src="assets/jaguar.png" alt="Jaguar" loading="lazy"></div>
+          <div class="chapter-caption"><h3>Jaguar</h3><p>Timeless elegance</p></div>
+        </div>
+        <div class="chapter-car" data-parallax>
+          <div class="chapter-car-glow"></div>
+          <div class="chapter-car-img" style="animation-delay:-3s"><img src="assets/bmw.png" alt="BMW" loading="lazy"></div>
+          <div class="chapter-caption"><h3>BMW</h3><p>Avant-garde design</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-chapter chapter-reveal" data-chapter="3">
+      <span class="chapter-wordmark" aria-hidden="true">Mercedes</span>
+      <div class="chapter-duo">
+        <div class="chapter-car" data-parallax>
+          <div class="chapter-car-glow"></div>
+          <div class="chapter-car-img" style="animation-delay:-0.5s"><img src="assets/mercedes.png" alt="Mercedes-Benz" loading="lazy"></div>
+          <div class="chapter-caption"><h3>Mercedes-Benz</h3><p>Refined authority</p></div>
+        </div>
+        <div class="chapter-car" data-parallax>
+          <div class="chapter-car-glow"></div>
+          <div class="chapter-car-img" style="animation-delay:-2.8s"><img src="assets/audi.png" alt="Audi" loading="lazy"></div>
+          <div class="chapter-caption"><h3>Audi</h3><p>For the considered drive</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits section-pad">
+      <div class="section-heading reveal"><div class="section-kicker">02 / Why fractional</div><h2>Luxury, with<br><em>nothing to prove.</em></h2></div><div class="benefit-grid"><article class="benefit reveal"><span>01</span><h3>Cost-effective</h3><p>Enjoy a luxury car without spending a fortune.</p></article><article class="benefit reveal"><span>02</span><h3>Zero depreciation worries</h3><p>No loss in value over time. Your share stays intentional.</p></article><article class="benefit reveal"><span>03</span><h3>Maintenance-free</h3><p>No stress about service, repairs or insurance.</p></article><article class="benefit reveal"><span>04</span><h3>Exclusive access</h3><p>Be part of an elite circle with world-class cars.</p></article><article class="benefit reveal"><span>05</span><h3>Flexible & tradeable</h3><p>Membership can be sold or transferred as life evolves.</p></article><article class="benefit reveal"><span>06</span><h3>Made for occasions</h3><p>Weddings, corporate events, leisure and every in-between.</p></article></div><div class="section-cta reveal"><a class="inline-cta" href="#enquiry">Experience it yourself <span>→</span></a></div></section>
+
+    <section class="process section-pad" id="how-it-works"><div class="process-intro reveal"><div class="section-kicker">03 / The ritual</div><h2>Five steps to<br><em>your next arrival.</em></h2><p>From choosing your marque to taking the wheel, every detail is made effortless.</p></div><div class="steps"><article class="step reveal"><span>01</span><p>Choose your preferred membership plan based on your needs.</p></article><article class="step reveal"><span>02</span><p>Pay a one-time membership fee — your fractional ownership cost.</p></article><article class="step reveal"><span>03</span><p>Book your luxury ride via the seamless digital platform.</p></article><article class="step reveal"><span>04</span><p>Enjoy the experience with a chauffeur-driven vehicle.</p></article><article class="step reveal"><span>05</span><p>Trade or resell your membership anytime.</p></article></div><div class="section-cta reveal"><a class="inline-cta" href="#enquiry">Ready to begin? Join the Elite Club <span>→</span></a></div></section>
+
+    <section class="dark-band section-pad">
+      <div class="section-heading reveal"><div class="section-kicker">04 / The Privé standard</div><h2>The details matter.<br><em>We handle them all.</em></h2></div><div class="standard-grid"><article class="standard reveal"><span class="standard-icon">◌</span><h3>Affordable luxury</h3><p>Own and enjoy high-end cars at a fraction of the price.</p></article><article class="standard reveal"><span class="standard-icon">✦</span><h3>Exclusivity</h3><p>Limited memberships ensure a genuinely premium service.</p></article><article class="standard reveal"><span class="standard-icon">⌁</span><h3>Zero hassles</h3><p>No maintenance, insurance or depreciation worries.</p></article><article class="standard reveal"><span class="standard-icon">◍</span><h3>Always chauffeur-driven</h3><p>First-class travel, with a professional chauffeur every time.</p></article><article class="standard reveal"><span class="standard-icon">↝</span><h3>Flexibility</h3><p>Use as you need, and trade the membership when you choose.</p></article><article class="standard reveal"><span class="standard-icon">◇</span><h3>Premium primetime access</h3><p>Special reservations for the moments that matter most.</p></article></div></section>
+
+    <section class="fleet section-pad section-flip" id="fleet"><div class="fleet-header reveal"><div><div class="section-kicker">05 / The collection</div><h2>Choose your<br><em>signature.</em></h2></div><p>From the discreetly commanding to the unmistakably iconic, your next marque is waiting.</p></div><div class="fleet-chips"><span>Mercedes-Benz</span><span>BMW</span><span>Jaguar</span><span>Audi</span><span>Grand Vitara</span><span>Volkswagen</span><span>Volvo</span><span>Jeep</span><span>Range Rover</span><span>Rolls-Royce</span><span>Kia</span><span>Mahindra</span></div><div class="section-cta reveal"><a class="inline-cta" href="#enquiry">Found your marque? Reserve your share <span>→</span></a></div></section>
+
+    <section class="carousel-section section-pad reveal" aria-labelledby="fleet-carousel-title">
+      <div class="carousel-heading"><div><div class="section-kicker">05.1 / The drive</div><h2 id="fleet-carousel-title">A collection<br>in <em>motion.</em></h2></div><p>See the marques that make every arrival distinctly yours.</p></div>
+      <div class="coverflow" data-carousel>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous car">←</button>
+        <div class="carousel-viewport"><div class="carousel-track">
+          <article class="carousel-slide"><img src="assets/mercedes.png" alt="Black Mercedes-Benz luxury car"><div class="slide-copy"><span>Featured marque</span><h3>Mercedes-Benz</h3></div></article>
+          <article class="carousel-slide"><img src="assets/bmw.png" alt="White BMW luxury car"><div class="slide-copy"><span>Available now</span><h3>BMW</h3></div></article>
+          <article class="carousel-slide"><img src="assets/jaguar.png" alt="Luxury Jaguar car on the road"><div class="slide-copy"><span>The distinguished choice</span><h3>Jaguar</h3></div></article>
+          <article class="carousel-slide"><img src="assets/audi.png" alt="Silver Audi sports car"><div class="slide-copy"><span>For the considered drive</span><h3>Audi</h3></div></article>
+          <article class="carousel-slide"><img src="assets/range-rover.png" alt="Luxury Range Rover SUV"><div class="slide-copy"><span>Commanding presence</span><h3>Range Rover</h3></div></article>
+          <article class="carousel-slide"><img src="assets/rolls-royce.png" alt="Rolls-Royce luxury car"><div class="slide-copy"><span>Our signature marque</span><h3>Rolls-Royce</h3></div></article>
+          <article class="carousel-slide"><img src="https://images.unsplash.com/photo-1607853202273-797f1c22a3ba?auto=format&fit=crop&w=1200&q=85" alt="Elegant Volvo luxury car"><div class="slide-copy"><span>Quiet confidence</span><h3>Volvo</h3></div></article>
+          <article class="carousel-slide"><img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=85" alt="Luxury Jeep vehicle"><div class="slide-copy"><span>Beyond the expected</span><h3>Jeep</h3></div></article>
+        </div></div>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next car">→</button>
+      </div>
+      <div class="carousel-controls"><div class="carousel-dots" role="tablist" aria-label="Choose a car"></div><span class="carousel-count"><b>01</b> / 08</span></div>
+    </section>
+
+    <section class="plans section-pad" id="membership"><div class="shimmer-line shimmer-top" aria-hidden="true"></div>
+<div class="shimmer-line shimmer-bottom" aria-hidden="true"></div><div class="section-heading centered reveal"><div class="section-kicker">06 / Membership</div><h2>Find your level<br>of <em>access.</em></h2><p>Each tier opens a different door to the Privé collection. Hover to see the details.</p></div><div class="plan-grid"><article class="plan-card reveal"><div class="plan-inner"><div class="plan-front"><span class="plan-number">01</span><span class="plan-icon">☆</span><span class="plan-tag">Get started</span><h3>Silver</h3><p>Cars below <strong>₹50 lakh</strong></p><span class="flip-hint">Details <span>↗</span></span></div><div class="plan-back"><span class="plan-tag">Silver / terms</span><h3>The essentials</h3><dl><dt>◦ Initial membership</dt><dd>9.33% one-time</dd><dt>◦ Subscription</dt><dd>0.5% annual</dd><dt>◦ Maintenance</dt><dd>1.5% annual</dd><dt>◦ Usage</dt><dd>45 days / year</dd></dl></div></div></article><article class="plan-card featured reveal"><div class="popular">Most popular</div><div class="plan-inner"><div class="plan-front"><span class="plan-number">02</span><span class="plan-icon">❀</span><span class="plan-tag">Most popular</span><h3>Gold</h3><p>Cars <strong>₹51L–100L</strong></p><span class="flip-hint">Details <span>↗</span></span></div><div class="plan-back"><span class="plan-tag">Gold / terms</span><h3>The considered choice</h3><dl><dt>◦ Initial membership</dt><dd>9.33% one-time</dd><dt>◦ Subscription</dt><dd>0.5% annual</dd><dt>◦ Maintenance</dt><dd>1.5% annual</dd><dt>◦ Usage</dt><dd>45 days / year</dd></dl></div></div></article><article class="plan-card reveal"><div class="plan-inner"><div class="plan-front"><span class="plan-number">03</span><span class="plan-icon">◆</span><span class="plan-tag">Biggest savings</span><h3>Platinum</h3><p>Cars <strong>₹101L+</strong></p><span class="flip-hint">Details <span>↗</span></span></div><div class="plan-back"><span class="plan-tag">Platinum / terms</span><h3>The complete picture</h3><dl><dt>◦ Initial membership</dt><dd>9.33% one-time</dd><dt>◦ Subscription</dt><dd>0.5% annual</dd><dt>◦ Maintenance</dt><dd>1.5% annual</dd><dt>◦ Usage</dt><dd>45 days / year</dd></dl></div></div></article></div><div class="plan-notes"><p>Every share includes <b>225 days of usage across 5 years.</b> All cars are available only with chauffeur.</p><p>When the car is sold after 4–5 years, proceeds are shared equally among shareholders. A member can take more than one share among the 10–12 members, or take shares in different cars.</p></div></section>
+
+    <section class="care section-pad">
+      <div class="care-column reveal"><div class="section-kicker">07 / Moving forward</div><h2>Luxury that<br><em>leaves less behind.</em></h2><div class="care-list"><div><span>01</span><h3>Luxury electric vehicles</h3><p>EVs for a greener future.</p></div><div><span>02</span><h3>Carbon offset initiatives</h3><p>Thoughtful choices beyond the road.</p></div><div><span>03</span><h3>Efficient fleet management</h3><p>More considered use of every vehicle.</p></div></div></div><div class="care-column safety reveal"><div class="section-kicker">08 / Peace of mind</div><h2>Arrive with<br><em>confidence.</em></h2><div class="care-list"><div><span>01</span><h3>GPS-enabled cars</h3><p>Real-time tracking, always.</p></div><div><span>02</span><h3>24/7 roadside assistance</h3><p>Support whenever the road calls.</p></div><div><span>03</span><h3>Comprehensive insurance</h3><p>Cover that travels with you.</p></div><div><span>04</span><h3>Verified chauffeurs</h3><p>Professional, background-verified.</p></div></div></div></section>
+
+    <section class="faq section-pad">
+      <div class="section-heading reveal"><div class="section-kicker">09 / In the know</div><h2>Frequently<br><em>considered.</em></h2></div><div class="faq-list"><details class="reveal"><summary>How do I book a car?<span>+</span></summary><p>Members can book via the app or website in advance.</p></details><details class="reveal"><summary>Can I resell my membership?<span>+</span></summary><p>Yes, your membership is fully tradable and resellable.</p></details><details class="reveal"><summary>Are there any hidden costs?<span>+</span></summary><p>No. There is only the maintenance charge and a premium for primetime usage.</p></details><details class="reveal"><summary>What if I need the car for more days?<span>+</span></summary><p>Additional usage days can be purchased based on availability.</p></details></div></section>
+    <section class="enquiry section-pad" id="enquiry">
+  <div class="section-heading centered reveal">
+    <div class="section-kicker">10 / Get in touch</div>
+    <h2>Begin your<br><em>enquiry.</em></h2>
+    <p>Fill in the form below and our team will reach out within 24 hours.</p>
+  </div>
+  <form class="enquiry-form reveal" id="enquiry-form" novalidate>
+    <div class="form-row">
+      <div class="form-field"><label for="eq-name">Full Name *</label><input type="text" id="eq-name" name="name" required autocomplete="name"><span class="form-error">Please enter your name</span></div>
+      <div class="form-field"><label for="eq-phone">Phone *</label><input type="tel" id="eq-phone" name="phone" required autocomplete="tel" pattern="[0-9]{10,15}"><span class="form-error">Enter a valid phone number</span></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label for="eq-email">Email *</label><input type="email" id="eq-email" name="email" required autocomplete="email"><span class="form-error">Enter a valid email address</span></div>
+      <div class="form-field"><label for="eq-tier">Preferred Tier</label><select id="eq-tier" name="tier"><option value="">Select a tier</option><option value="silver">Silver (below ₹50L)</option><option value="gold">Gold (₹51L–100L)</option><option value="platinum">Platinum (₹101L+)</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label for="eq-marque">Preferred Marque</label><select id="eq-marque" name="marque"><option value="">Select a marque</option><option>Mercedes-Benz</option><option>BMW</option><option>Jaguar</option><option>Audi</option><option>Rolls-Royce</option><option>Range Rover</option><option>Volvo</option><option>Jeep</option><option>Kia</option><option>Mahindra</option></select></div>
+      <div class="form-field full"><label for="eq-msg">Message</label><textarea id="eq-msg" name="message" rows="4"></textarea></div>
+    </div>
+    <button type="submit" class="button button-gold">Submit Enquiry <span>↗</span></button>
+    <p class="form-note">We'll contact you within 24 hours. No spam, ever.</p>
+  </form>
+  <div class="form-success" id="form-success" hidden>
+    <h3>Thank you!</h3>
+    <p>Your enquiry has been received. Our team will be in touch shortly.</p>
+  </div>
+</section>
+  </main>
+
+  <footer class="footer section-pad" id="contact">
+    <div class="footer-cta reveal">
+      <div class="section-kicker">Your next chapter begins here</div>
+      <h2>Join the Elite<br><em>Club today.</em></h2>
+      <p>Limited memberships available. Secure yours now.</p>
+      <a class="button button-gold" href="mailto:hello@privewheels.com">Begin your enquiry <span>↗</span></a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-contact reveal">
+      <a class="footer-contact-item" href="tel:+919606996322"><span class="footer-icon">✦</span><span>960 699 6322</span></a>
+      <a class="footer-contact-item" href="tel:+919606996321"><span class="footer-icon">✦</span><span>960 699 6321</span></a>
+      <a class="footer-contact-item" href="https://www.privewheels.com" target="_blank" rel="noopener"><span class="footer-icon">↗</span><span>www.privewheels.com</span></a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom reveal">
+      <a class="brand footer-brand" href="#top"><img src="assets/prive-white-logo.png" alt="Privé Wheels"></a>
+      <p class="legal">A unit of Dieselry Solutions Pvt Ltd<br>Bannerghatta Road, Bangalore</p>
+      <p class="footer-credit">Website designed by Clickin Digital Marketing Agency by Rahul Singh</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
