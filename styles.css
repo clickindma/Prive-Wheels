@@ -76,7 +76,7 @@
 .process{position:relative;overflow:hidden}
 .process:before{content:'JOURNEY';position:absolute;right:8%;top:-10%;font-size:clamp(100px,22vw,260px);font-weight:600;font-family:var(--serif);letter-spacing:.04em;color:rgba(9,10,13,.08);white-space:nowrap;pointer-events:none;z-index:0;animation:drift-left 17s ease-in-out infinite alternate}
 .process-intro,.steps{position:relative;z-index:1}
-.dark-band{position:relative;overflow:hidden}
+.dark-band{position:relative;overflow:hidden}.dark-band-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .dark-band:before{content:'';position:absolute;right:5%;top:50%;width:280px;height:280px;border:2px solid rgba(201,168,118,.12);border-radius:50%;transform:translateY(-50%);pointer-events:none;z-index:0;animation:orbit-slow 120s linear infinite}
 .section-heading{position:relative;z-index:1}.benefit-grid,.standard-grid{position:relative;z-index:1}
 .fleet{position:relative;overflow:hidden}

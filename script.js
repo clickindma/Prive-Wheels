@@ -421,3 +421,173 @@ if (eqForm) {
     f.addEventListener('input', () => f.closest('.form-field').classList.remove('invalid'));
   });
 }
+
+/* Pixel background — "The details matter" (dark-band) section.
+   Canvas grid of pixels that grows in on scroll, then shimmers — mirrored from
+   the Originkit Pixel Card component. Palette follows the site's gold theme. */
+const pixelSection = document.querySelector('.dark-band');
+if (pixelSection) {
+  const pixelCanvas = pixelSection.querySelector('.dark-band-canvas');
+  const pixelCtx = pixelCanvas && pixelCanvas.getContext('2d');
+  if (pixelCanvas && pixelCtx) {
+    const PIXEL_COLORS = ['#c9a876', '#8b6b43', '#e6d3ae'];
+    const PIXEL_SIZE = 2;
+    const PIXEL_DURATION_MS = 800;
+    const PIXEL_SPEED = 0.16; // speed 80 * 0.002 throttle
+    const pixelReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pixelList = [];
+    let pixelRaf = null;
+    let pixelPrev = 0;
+    let pixelAnim = 'none';
+
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+    function buildPixels() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.floor(pixelSection.clientWidth);
+      const height = Math.floor(pixelSection.clientHeight);
+      pixelCanvas.width = width * dpr;
+      pixelCanvas.height = height * dpr;
+      pixelCanvas.style.width = `${width}px`;
+      pixelCanvas.style.height = `${height}px`;
+      pixelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const gap = width > 900 ? 10 : 6;
+      const factor = PIXEL_SIZE / 2;
+      pixelList = [];
+      let idx = 0;
+      for (let x = 0; x < width; x += gap) {
+        for (let y = 0; y < height; y += gap) {
+          const dx = x - width / 2;
+          const dy = y - height / 2;
+          pixelList.push({
+            x,
+            y,
+            color: PIXEL_COLORS[idx++ % PIXEL_COLORS.length],
+            size: 0,
+            speed: (Math.random() * 0.8 + 0.1) * PIXEL_SPEED,
+            minSize: 0.5 * factor,
+            maxSize: Math.random() * (PIXEL_SIZE - 0.5 * factor) + 0.5 * factor,
+            delay: Math.sqrt(dx * dx + dy * dy),
+            counter: 0,
+            counterStep: Math.random() * 4 + (width + height) * 0.01,
+            isShimmer: false,
+            isReverse: false,
+            growStart: null,
+            shrinkStart: null,
+            shrinkFrom: 0,
+            isIdle: false,
+          });
+        }
+      }
+    }
+
+    function drawPixel(p) {
+      const offset = PIXEL_SIZE * 0.5 - p.size * 0.5;
+      pixelCtx.fillStyle = p.color;
+      pixelCtx.fillRect(p.x + offset, p.y + offset, p.size, p.size);
+    }
+
+    function stepPixel(p, now) {
+      if (pixelAnim === 'appear') {
+        p.isIdle = false;
+        p.shrinkStart = null;
+        if (p.counter <= p.delay) { p.counter += p.counterStep; return; }
+        if (!p.isShimmer) {
+          if (p.growStart === null) p.growStart = now;
+          const t = Math.min(1, (now - p.growStart) / PIXEL_DURATION_MS);
+          p.size = easeOutCubic(t) * p.maxSize;
+          if (t >= 1) p.isShimmer = true;
+        }
+        if (p.isShimmer) {
+          if (p.size >= p.maxSize) p.isReverse = true;
+          else if (p.size <= p.minSize) p.isReverse = false;
+          p.size += p.isReverse ? -p.speed : p.speed;
+        }
+        drawPixel(p);
+      } else {
+        p.isShimmer = false;
+        p.counter = 0;
+        p.growStart = null;
+        if (p.size <= 0) {
+          p.isIdle = true;
+          p.shrinkStart = null;
+          return;
+        }
+        if (p.shrinkStart === null) {
+          p.shrinkStart = now;
+          p.shrinkFrom = p.size;
+        }
+        const t = Math.min(1, (now - p.shrinkStart) / PIXEL_DURATION_MS);
+        p.size = p.shrinkFrom * (1 - easeOutCubic(t));
+        if (t >= 1) p.size = 0;
+        drawPixel(p);
+      }
+    }
+
+    function clearCanvas() {
+      pixelCtx.save();
+      pixelCtx.setTransform(1, 0, 0, 1, 0, 0);
+      pixelCtx.clearRect(0, 0, pixelCanvas.width, pixelCanvas.height);
+      pixelCtx.restore();
+    }
+
+    function pixelLoop() {
+      pixelRaf = requestAnimationFrame(pixelLoop);
+      const now = performance.now();
+      if (now - pixelPrev < 1000 / 60) return;
+      pixelPrev = now;
+      clearCanvas();
+      let allIdle = true;
+      for (let i = 0; i < pixelList.length; i++) {
+        stepPixel(pixelList[i], now);
+        if (!pixelList[i].isIdle) allIdle = false;
+      }
+      if (allIdle) {
+        cancelAnimationFrame(pixelRaf);
+        pixelRaf = null;
+      }
+    }
+
+    function startPixelAnim(name) {
+      if (pixelRaf !== null) cancelAnimationFrame(pixelRaf);
+      if (!pixelList.length) return;
+      pixelPrev = performance.now();
+      pixelAnim = name;
+      pixelLoop();
+    }
+
+    function drawPixelStatic() {
+      clearCanvas();
+      pixelList.forEach((p) => {
+        p.size = p.maxSize;
+        drawPixel(p);
+      });
+    }
+
+    buildPixels();
+
+    if (pixelReduceMotion) {
+      drawPixelStatic();
+    } else {
+      const pixelObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          startPixelAnim(entry.isIntersecting ? 'appear' : 'disappear');
+        });
+      }, { threshold: 0.1 });
+      pixelObserver.observe(pixelSection);
+    }
+
+    const pixelResizeObserver = new ResizeObserver(() => {
+      buildPixels();
+      if (pixelRaf !== null) cancelAnimationFrame(pixelRaf);
+      pixelRaf = null;
+      if (pixelReduceMotion) {
+        drawPixelStatic();
+      } else {
+        const rect = pixelSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) startPixelAnim('appear');
+      }
+    });
+    pixelResizeObserver.observe(pixelSection);
+  }
+}
