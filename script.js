@@ -231,7 +231,7 @@ if (carousel) {
   }
 
   function startAutoplay() {
-    if (reduceMotion || window.matchMedia('(max-width: 640px)').matches) return;
+    if (reduceMotion || window.matchMedia('(max-width: 768px)').matches) return;
     stopAutoplay();
     autoplay = window.setInterval(() => setActive(activeIndex + 1), 3800);
   }

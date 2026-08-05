@@ -373,3 +373,30 @@
   .chapter-car-img{animation:none}
   .flip-char{transition:none}
 }
+
+/* ============================================================
+   MOBILE LAYOUT FIXES - overlap/cut-off bug fixes
+   ============================================================ */
+html,body{max-width:100%;overflow-x:clip!important}
+img{max-width:100%}
+section[id],footer[id]{scroll-margin-top:96px}
+#top{scroll-margin-top:0}
+.studio-tabs{max-width:100%;padding-bottom:4px}
+summary{gap:14px;line-height:1.4;align-items:flex-start}
+summary span{flex-shrink:0;font-size:22px;line-height:1}
+.hero,.intro,.benefits,.process,.dark-band,.fleet,.plans,.care,.faq,.enquiry,.footer{max-width:100%;overflow-x:hidden}
+@media(max-width:768px){
+  .footer-bottom{flex-wrap:wrap;align-items:flex-start;gap:20px}
+  .footer-bottom .brand{width:100%}
+  .footer-credit{margin-top:10px;order:3}
+}
+@media(max-width:480px){
+  .studio-tabs{justify-content:flex-start;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;width:auto}
+  .studio-tab{flex-shrink:0;padding-left:11px;padding-right:11px;font-size:9px}
+  .carousel-dots{display:flex;justify-content:center}
+  .carousel-slide,.carousel-slide.is-active,.carousel-slide.is-prev,.carousel-slide.is-next,.carousel-slide.is-prev-2,.carousel-slide.is-next-2{width:calc(100vw - 48px);max-width:calc(100vw - 48px)}
+}
+@media(max-width:360px){
+  .carousel-slide,.carousel-slide.is-active,.carousel-slide.is-prev,.carousel-slide.is-next,.carousel-slide.is-prev-2,.carousel-slide.is-next-2{width:calc(100vw - 36px);max-width:calc(100vw - 36px)}
+  .plan-back dl{grid-template-columns:1fr;gap:8px}
+}
