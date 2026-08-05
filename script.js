@@ -191,13 +191,28 @@ if (reduceMotion) {
 const carousel = document.querySelector('[data-carousel]');
 if (carousel) {
   const carouselSection = carousel.closest('.carousel-section') || carousel.parentElement;
-  const track = carousel.querySelector('.carousel-track');
   const slides = [...carousel.querySelectorAll('.carousel-slide')];
   const dots = carouselSection.querySelector('.carousel-dots');
   const count = carouselSection.querySelector('.carousel-count b');
+  const n = slides.length;
+
+  /* Smooth 3D coverflow — mirrors the Originkit component's math. */
+  const SCALE_STEP = 0.16;
+  const MAX_VISIBLE = 2;
+  const DEPTH = 240;
+  const TILT = 12;
+  const SIDE_TILT = 8;
+  const GAP = 8;
+  const DIM = 0.4; // inactive cards are dimmed by a black overlay
+  const DUR = 0.6;
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const TRANS = `transform ${DUR}s ${EASE}, opacity ${DUR}s ${EASE}`;
+  const lockMs = Math.max(50, DUR * 1000);
+
   let activeIndex = 0;
   let autoplay;
   let interactionTimer;
+  let locked = false;
 
   slides.forEach((_, index) => {
     const dot = document.createElement('button');
@@ -205,24 +220,47 @@ if (carousel) {
     dot.type = 'button';
     dot.setAttribute('aria-label', `Show ${index + 1} of ${slides.length}`);
     dot.addEventListener('click', () => {
-      setActive(index);
+      goTo(index);
       restartAutoplay();
     });
     dots.append(dot);
   });
 
-  function setActive(index) {
-    activeIndex = (index + slides.length) % slides.length;
-    slides.forEach((slide, index) => {
-      const offset = (index - activeIndex + slides.length) % slides.length;
-      slide.classList.toggle('is-active', offset === 0);
-      slide.classList.toggle('is-next', offset === 1);
-      slide.classList.toggle('is-next-2', offset === 2);
-      slide.classList.toggle('is-prev', offset === slides.length - 1);
-      slide.classList.toggle('is-prev-2', offset === slides.length - 2);
+  function render() {
+    slides.forEach((slide, i) => {
+      let rel = i - activeIndex;
+      if (rel > n / 2) rel -= n;
+      if (rel < -n / 2) rel += n;
+      const ax = Math.abs(rel);
+      const visible = ax <= MAX_VISIBLE;
+      const isActive = rel === 0;
+      const sc = Math.max(0.4, 1 - ax * SCALE_STEP);
+      const tx = rel * (GAP * 30);
+      const tz = -ax * DEPTH;
+      const ry = -rel * TILT;
+      const rz = rel * SIDE_TILT;
+
+      slide.style.transform = `translate(-50%, -50%) translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+      slide.style.opacity = visible ? '1' : '0';
+      slide.style.zIndex = String(n - ax);
+      slide.style.pointerEvents = visible ? 'auto' : 'none';
+      slide.style.cursor = visible && !isActive ? 'pointer' : 'default';
+      slide.classList.toggle('is-active', isActive);
+      slide.setAttribute('aria-hidden', String(!visible));
+
+      const dim = slide.querySelector('.carousel-dim');
+      if (dim) dim.style.opacity = isActive ? '0' : String(DIM);
     });
     dots.querySelectorAll('.carousel-dot').forEach((dot, index) => dot.classList.toggle('active', index === activeIndex));
     count.textContent = String(activeIndex + 1).padStart(2, '0');
+  }
+
+  function goTo(index) {
+    if (locked) return;
+    locked = true;
+    activeIndex = (index + n) % n;
+    render();
+    window.setTimeout(() => { locked = false; }, lockMs);
   }
 
   function stopAutoplay() {
@@ -233,7 +271,7 @@ if (carousel) {
   function startAutoplay() {
     if (reduceMotion || window.matchMedia('(max-width: 768px)').matches) return;
     stopAutoplay();
-    autoplay = window.setInterval(() => setActive(activeIndex + 1), 3800);
+    autoplay = window.setInterval(() => goTo(activeIndex + 1), 3800);
   }
 
   function restartAutoplay() {
@@ -242,15 +280,23 @@ if (carousel) {
     interactionTimer = window.setTimeout(startAutoplay, 5000);
   }
 
-  carousel.querySelector('.carousel-prev').addEventListener('click', () => { setActive(activeIndex - 1); restartAutoplay(); });
-  carousel.querySelector('.carousel-next').addEventListener('click', () => { setActive(activeIndex + 1); restartAutoplay(); });
+  slides.forEach((slide, i) => {
+    slide.addEventListener('click', () => {
+      if (slide.style.pointerEvents === 'none') return;
+      goTo(i);
+      restartAutoplay();
+    });
+  });
+
+  carousel.querySelector('.carousel-prev').addEventListener('click', () => { goTo(activeIndex - 1); restartAutoplay(); });
+  carousel.querySelector('.carousel-next').addEventListener('click', () => { goTo(activeIndex + 1); restartAutoplay(); });
   carousel.addEventListener('mouseenter', stopAutoplay);
   carousel.addEventListener('mouseleave', startAutoplay);
   carousel.addEventListener('touchstart', stopAutoplay, { passive: true });
   carousel.addEventListener('touchend', restartAutoplay, { passive: true });
   carousel.addEventListener('pointerdown', stopAutoplay);
   carousel.addEventListener('pointerup', restartAutoplay);
-  setActive(0);
+  render();
   startAutoplay();
 }
 
