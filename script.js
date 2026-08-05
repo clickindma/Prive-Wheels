@@ -434,6 +434,7 @@ if (pixelSection) {
     const PIXEL_SIZE = 2;
     const PIXEL_DURATION_MS = 800;
     const PIXEL_SPEED = 0.16; // speed 80 * 0.002 throttle
+    const PIXEL_OPACITY = 0.5; // subtle background presence
     const pixelReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let pixelList = [];
     let pixelRaf = null;
@@ -483,8 +484,10 @@ if (pixelSection) {
 
     function drawPixel(p) {
       const offset = PIXEL_SIZE * 0.5 - p.size * 0.5;
+      pixelCtx.globalAlpha = PIXEL_OPACITY;
       pixelCtx.fillStyle = p.color;
       pixelCtx.fillRect(p.x + offset, p.y + offset, p.size, p.size);
+      pixelCtx.globalAlpha = 1;
     }
 
     function stepPixel(p, now) {
