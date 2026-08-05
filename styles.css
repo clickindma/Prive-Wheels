@@ -179,12 +179,13 @@
   .studio-ground-shadow{opacity:.5;height:16px;bottom:8%}
 
   /* Section Padding */
-  .section-pad{padding:clamp(50px,7vw,80px) 20px}
+  .section-pad{padding:clamp(60px,8vw,90px) 20px}
 
   /* Typography */
   .hero h1{font-size:clamp(42px,10vw,60px)}
-  .hero-text{font-size:14px;margin:20px 0}
-  .hero-note{margin-top:36px}
+  .hero-text{font-size:14px;line-height:1.6;margin:24px 0;letter-spacing:.01em}
+  .hero-note{margin-top:40px;letter-spacing:.2em}
+  .eyebrow,.section-kicker{letter-spacing:.2em}
   h2{font-size:clamp(36px,8vw,56px)!important}
   h3{font-size:22px}
   summary{font-size:22px}
@@ -203,7 +204,7 @@
   .standard{padding:22px 18px}
 
   /* Showcase chapters */
-  .showcase-chapter{min-height:auto;padding:50px 20px}
+  .showcase-chapter{min-height:auto;padding:clamp(60px,8vw,90px) 20px}
   .chapter-car-img{height:clamp(180px,35vh,320px)}
   .chapter-wordmark{font-size:clamp(40px,14vw,90px);opacity:.035}
   .chapter-caption h3{font-size:clamp(24px,6vw,36px)}
@@ -211,8 +212,9 @@
   /* Fleet */
   .fleet-header{display:block}
   .fleet-header p{margin-top:16px;width:100%}
-  .fleet-chips{gap:10px}
-  .fleet-chips span{padding:12px 18px;font-size:16px}
+  .fleet-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:20px;padding-bottom:8px;margin:0 -20px;padding-left:20px;padding-right:20px}
+  .fleet-chips::-webkit-scrollbar{display:none}
+  .fleet-chips span{padding:12px 18px;font-size:16px;flex-shrink:0;white-space:nowrap}
 
   /* Care */
   .care-column.safety{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:40px}
@@ -258,9 +260,14 @@
   .section-cta{margin-top:30px}
 
   /* Buttons — touch-friendly */
-  .button{min-height:48px;padding:14px 20px}
+  .button{min-height:44px;padding:12px 24px;font-weight:500}
   .nav-cta{padding:12px 16px}
-  .studio-arrow{width:44px;height:44px;min-width:44px;min-height:44px}
+  .text-link{border:1px solid var(--gold);padding:12px 24px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .studio-arrow{width:34px;height:34px;min-width:34px;min-height:34px;font-size:14px}
+  .studio-prev{left:4px}
+  .studio-next{right:4px}
+  .studio-stats{margin-top:36px}
+  .studio-tabs{gap:20px}
 
   /* Flip heading */
   .flip-heading{padding:0 0 28px}
@@ -275,12 +282,12 @@
 
   .hero{padding-top:90px;gap:28px}
   .hero h1{font-size:clamp(36px,9.5vw,50px)}
-  .hero-text{font-size:13px;line-height:1.7;margin:16px 0}
+  .hero-text{font-size:13px;line-height:1.6;margin:18px 0;letter-spacing:.01em}
   .hero-actions{flex-direction:column;align-items:stretch;gap:14px}
-  .hero-actions .button{justify-content:center;width:100%}
+  .hero-actions .button{justify-content:center;width:100%;padding:12px 20px}
   .hero-actions .text-link{text-align:center}
   .hero-note{margin-top:28px;font-size:9px}
-  .eyebrow{font-size:9px;letter-spacing:.2em}
+  .eyebrow{font-size:9px;letter-spacing:.22em}
 
   .section-pad{padding:42px 16px}
   h2{font-size:clamp(32px,8.5vw,46px)!important}
@@ -290,18 +297,19 @@
   .section-kicker,.eyebrow{margin-bottom:14px}
 
   .studio-stage{min-height:200px}
-  .studio-tabs{gap:0}
+  .studio-tabs{gap:16px}
   .studio-tab{padding:7px 9px;font-size:8.5px}
-  .studio-stats{gap:16px;padding:14px 0}
+  .studio-stats{gap:16px;padding:14px 0;margin-top:30px}
+  .studio-arrow{width:30px;height:30px;min-width:30px;min-height:30px;font-size:12px}
   .studio-stat strong{font-size:22px}
   .studio-stat>span{font-size:8px}
   .studio-caption{font-size:12px}
 
   .chapter-car-img{height:clamp(160px,30vh,260px)}
-  .showcase-chapter{padding:36px 16px}
+  .showcase-chapter{padding:clamp(48px,7vw,70px) 16px}
   .chapter-wordmark{font-size:clamp(32px,12vw,70px)}
 
-  .fleet-chips{gap:8px}
+  .fleet-chips{gap:20px;margin:0 -16px;padding-left:16px;padding-right:16px}
   .fleet-chips span{padding:10px 14px;font-size:14px}
 
   .plan-card{height:340px}
@@ -391,7 +399,8 @@ summary span{flex-shrink:0;font-size:22px;line-height:1}
   .footer-credit{margin-top:10px;order:3}
 }
 @media(max-width:480px){
-  .studio-tabs{justify-content:flex-start;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;width:auto}
+  .studio-tabs{justify-content:flex-start;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;width:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .studio-tabs::-webkit-scrollbar{display:none}
   .studio-tab{flex-shrink:0;padding-left:11px;padding-right:11px;font-size:9px}
   .carousel-dots{display:flex;justify-content:center}
   .carousel-slide,.carousel-slide.is-active,.carousel-slide.is-prev,.carousel-slide.is-next,.carousel-slide.is-prev-2,.carousel-slide.is-next-2{width:calc(100vw - 48px);max-width:calc(100vw - 48px)}
