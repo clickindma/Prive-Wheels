@@ -189,14 +189,17 @@
   .hero{padding-top:150px;padding-bottom:clamp(56px,8vw,80px)}
 
   /* Typography */
-  .hero h1{font-size:clamp(42px,10vw,60px)}
-  .hero-text{font-size:14px;line-height:1.65;margin:24px 0;letter-spacing:.015em;padding:0;width:100%}
+  body{font-size:15px}
+  .hero h1{font-size:clamp(44px,11vw,64px)}
+  .hero-text{font-size:16px;line-height:1.65;margin:24px 0;letter-spacing:.015em;padding:0;width:100%}
   .hero-note{margin-top:40px;letter-spacing:.2em}
-  .eyebrow,.section-kicker{letter-spacing:.2em}
+  .eyebrow,.section-kicker{font-size:11px;letter-spacing:.2em}
   .muted-copy,.footer-cta p,.care-list p,.benefit p,.standard p,.form-note,.footer-bottom .legal{line-height:1.6}
-  h2{font-size:clamp(36px,8vw,56px)!important}
-  h3{font-size:22px}
-  summary{font-size:22px}
+  .muted-copy,.footer-cta p,.form-note,.footer-bottom .legal{font-size:15px}
+  .benefit p,.standard p,.care-list p{font-size:13px}
+  h2{font-size:clamp(38px,9vw,60px)!important}
+  h3{font-size:24px}
+  summary{font-size:24px}
 
   /* Grids → single column */
   .intro-grid,.process,.care,.faq{grid-template-columns:1fr;gap:40px}
@@ -269,7 +272,7 @@
   .section-cta{margin-top:30px}
 
   /* Buttons — sleek & touch-friendly */
-  .button{min-height:40px;padding:12px 20px;font-weight:500;font-size:9px;letter-spacing:.18em}
+  .button{min-height:40px;padding:12px 20px;font-weight:500;font-size:10px;letter-spacing:.18em}
   .nav-cta{padding:10px 14px}
   .nav-cta span,.button span{font-size:13px;margin-left:6px}
   .text-link{border:0;border-bottom:1px solid rgba(201,168,118,.55);background:none;padding:8px 2px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;letter-spacing:.18em}
@@ -303,13 +306,13 @@
   .nav-links{top:64px;padding:20px 16px}
 
   .hero{gap:28px}
-  .hero h1{font-size:clamp(36px,9.5vw,50px)}
-  .hero-text{font-size:13px;line-height:1.65;margin:18px 0;letter-spacing:.015em}
+  .hero h1{font-size:clamp(38px,10vw,52px)}
+  .hero-text{font-size:15px;line-height:1.65;margin:18px 0;letter-spacing:.015em}
   .hero-actions{flex-direction:column;align-items:stretch;gap:12px}
   .hero-actions .button{justify-content:center;width:100%;padding:12px 20px}
   .hero-actions .text-link{text-align:center}
-  .hero-note{margin-top:28px;font-size:9px}
-  .eyebrow{font-size:9px;letter-spacing:.22em}
+  .hero-note{margin-top:28px;font-size:10px}
+  .eyebrow{font-size:10px;letter-spacing:.22em}
 
   .section-pad{padding:42px 16px}
   .hero{padding-top:120px;padding-bottom:clamp(48px,8vw,64px)}
@@ -321,12 +324,12 @@
 
   .studio-stage{min-height:200px}
   .studio-tabs{gap:16px}
-  .studio-tab{padding:7px 9px;font-size:8.5px}
+  .studio-tab{padding:7px 9px;font-size:9.5px}
   .studio-stats{gap:16px;padding:14px 0;margin-top:40px}
   .studio-arrow{width:26px;height:26px;min-width:26px;min-height:26px;font-size:12px}
-  .studio-stat strong{font-size:22px}
-  .studio-stat>span{font-size:8px}
-  .studio-caption{font-size:12px}
+  .studio-stat strong{font-size:24px}
+  .studio-stat>span{font-size:9px}
+  .studio-caption{font-size:13px}
 
   .chapter-car-img{height:clamp(160px,30vh,260px)}
   .showcase-chapter{padding:clamp(60px,8vw,84px) 16px}
@@ -336,32 +339,32 @@
   .fleet-chips span{padding:6px 2px;font-size:12px}
 
   .plan-card{height:340px}
-  .plan-front h3{font-size:42px}
-  .plan-back h3{font-size:28px}
+  .plan-front h3{font-size:44px}
+  .plan-back h3{font-size:30px}
   .plan-back dl{gap:12px 8px}
 
   .carousel-slide,.carousel-slide.is-active,.carousel-slide.is-prev,.carousel-slide.is-next,.carousel-slide.is-prev-2,.carousel-slide.is-next-2{width:calc(100vw - 48px);height:300px}
   .carousel-viewport{min-height:340px}
   .carousel-track{height:310px}
-  .slide-copy h3{font-size:26px}
+  .slide-copy h3{font-size:28px}
 
   .care-list>div{grid-template-columns:36px 1fr}
   .care-list h3{font-size:18px}
 
-  .footer-cta h2{font-size:clamp(34px,9vw,55px)}
-  .footer-contact-item{font-size:16px}
-  .footer-credit{font-size:8px}
+  .footer-cta h2{font-size:clamp(36px,9.5vw,58px)}
+  .footer-contact-item{font-size:18px}
+  .footer-credit{font-size:9px}
 
-  .large-copy{font-size:clamp(18px,5vw,24px)}
-  .muted-copy{font-size:13px}
+  .large-copy{font-size:clamp(20px,5.5vw,26px)}
+  .muted-copy{font-size:14px}
 
-  .marquee span{font-size:14px}
+  .marquee span{font-size:15px}
 
   .form-field input,.form-field select,.form-field textarea{padding:12px;font-size:16px}
-  .form-field label{font-size:9px}
+  .form-field label{font-size:10px}
 
-  .inline-cta{font-size:11px}
-  .benefit p,.standard p,.care-list p{font-size:12px;max-width:none}
+  .inline-cta{font-size:12px}
+  .benefit p,.standard p,.care-list p{font-size:13px;max-width:none}
 
   /* Watermarks — nearly invisible at phone widths */
   .intro:before,.benefits:before,.fleet:before,.footer:before,.process:before,.faq:before{opacity:.02!important}
@@ -371,14 +374,14 @@
 
 /* --- SMALL PHONE: max-width 360px --- */
 @media(max-width:360px){
-  .hero h1{font-size:34px}
+  .hero h1{font-size:36px}
   .section-pad{padding:36px 14px}
   .hero{padding-top:112px}
   h2{font-size:30px!important}
-  .studio-tab{padding:5px 7px;font-size:8px}
+  .studio-tab{padding:5px 7px;font-size:9px}
   .fleet-chips span{font-size:11px;padding:6px 2px}
   .plan-card{height:320px}
-  .plan-front h3{font-size:36px}
+  .plan-front h3{font-size:38px}
   .carousel-slide,.carousel-slide.is-active,.carousel-slide.is-prev,.carousel-slide.is-next,.carousel-slide.is-prev-2,.carousel-slide.is-next-2{width:calc(100vw - 36px);height:280px}
   .carousel-viewport{min-height:310px}
   .carousel-track{height:290px}
@@ -426,7 +429,7 @@ summary span{flex-shrink:0;font-size:22px;line-height:1}
 @media(max-width:480px){
   .studio-tabs{justify-content:flex-start;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;width:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .studio-tabs::-webkit-scrollbar{display:none}
-  .studio-tab{flex-shrink:0;padding-left:11px;padding-right:11px;font-size:9px}
+  .studio-tab{flex-shrink:0;padding-left:11px;padding-right:11px;font-size:10px}
   .carousel-dots{display:flex;justify-content:center}
   .carousel-slide,.carousel-slide.is-active,.carousel-slide.is-prev,.carousel-slide.is-next,.carousel-slide.is-prev-2,.carousel-slide.is-next-2{width:calc(100vw - 48px);max-width:calc(100vw - 48px)}
 }
